@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thank You — GP AI Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0b;
+  --accent: #d4a853;
+  --accent2: #D90368;
+  --text: #D3CDBF;
+  --muted: #7a7870;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+p {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--accent);
+  filter: brightness(0.95);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  margin-bottom: 32px;
+}
+.btn:hover {
+  transform: translateY(-8px);
+  filter: brightness(1.1);
+  color: var(--accent2);
+}
+footer {
+  margin-top: 80px;
+  font-size: 8px; 
+  color: var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+footer a { color: var(--accent); }
+footer a:hover { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<h1>Good Luck!</h1>
+
+<p>
+  Your GP<span style="color: var(--accent2);"><strong>x</strong></span>AI Companion is ready.<br>
+  Extract the ZIP and open <span style="color: var(--accent2);"><strong>ORYNT.html</strong></span> to get started.
+</p>
+
+<a href="https://mrlight0919.github.io/Orynt/research-guide.html" class="btn">Explore AI x ARCH</a>
+
+<p style="font-size: 14px;">
+  Redirecting in <span id="count" style="color: var(--accent2);"><strong>4</strong></span>s...
+</p>
+
+<footer>
+  <p>Designed for architects, by an architect. — <a href="https://github.com/mrlight0919/Orynt" target="_blank">Solo Commit</a></p>
+</footer>
+
+<script>
+  var t = 4;
+  var el = document.getElementById('count');
+
+  var interval = setInterval(function () {
+    t--;
+    el.textContent = t;
+    if (t <= 0) clearInterval(interval);
+  }, 1000);
+
+  setTimeout(function () {
+    window.location.href = 'https://mrlight0919.github.io/Orynt/research-guide.html';
+  }, 4000);
+</script>
+
+</body>
+</html>

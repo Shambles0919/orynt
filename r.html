@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="GP AI Tools — Free AI research and prompt engineering tools."/>
+<meta name="keywords" content="AI, prompts, research, architecture, generative AI"/>
+<meta property="og:title" content="GP AI Tools"/>
+<meta property="og:description" content="Professional AI research and prompt engineering suite"/>
+<meta property="og:type" content="website"/>
+<title>GP AI Companion — Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+
+
+<style>
+:root {
+  --bg: #0a0a0b;
+  --surface: #111114;
+  --card: #1B1B24;
+  --border: #252530;
+  --accent: #d4a853;
+  --accent2: #EB5563;
+  --accent3: #3d9e8c;
+  --text: #D3CDBF;
+  --muted: #7a7870;
+  --highlight: #f0e6c8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100vh ; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--accent);
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  justify-content:space-between;
+  min-height: 100vh;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+a { color: inherit; text-decoration: none; transition: all 0.3s ease; }
+a:hover { color: var(--accent); }
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 80px;
+  margin-top: 5px ;
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 8vw, 55px);
+  color: var(--accent);
+  margin-bottom: 1px;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 300;
+  font-size: clamp(12px, 2vw, 16px);
+  color: var(--accent);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.highlight-word2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: clamp(12px, 2vw, 16px);
+  color: var(--accent2);
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+}
+
+.subtitle {
+  font-size: clamp(14px, 3vw, 16px);
+  color: var(--muted);
+  margin-bottom: 32px;
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+.cta-section {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: var(--bg);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  border-radius: 6px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(212,168,83,0.2);
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(212,168,83,0.3);
+  filter: brightness(1.08);
+  color: var(--highlight);
+}
+
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-text {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+footer {
+  background: var(--bg);
+  margin-top: auto ;
+  padding-bottom: 24px;  
+  font-size: 10px;
+  color: var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer a { color: var(--accent); }
+footer a:hover { color: var(--accent2); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo, .tagline, h1, h2, .subtitle, .secondary-text, .cta-section, footer {
+  opacity: 0;
+  animation: fadeIn 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.logo           { animation-delay: 0.05s; }
+.tagline        { animation-delay: 0.08s; }
+h1              { animation-delay: 0.2s;  }
+h2              { animation-delay: 0.22s; }
+.subtitle       { animation-delay: 0.23s; }
+.cta-section    { animation-delay: 0.3s;  }
+.secondary-text { animation-delay: 0.32s; }
+footer          { animation-delay: 0.5s;  }
+
+@media (max-width: 768px) {
+  body { padding: 40px 20px; }
+  h1 { font-size: 32px; }
+  .primary-btn { padding: 12px 24px; font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  .logo { font-size: 18px; }
+  h1 { font-size: 24px; }
+  .subtitle { font-size: 12px; }
+  .primary-btn { padding: 10px 20px; font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="logo">GP<span class="highlight-word2">x</span>AI</div>
+<div class="tagline">Research & Prompt Engineering Suite</div>
+
+
+<p class="subtitle">
+  Jumpstart your architectural projects with AI-assisted prompts. Advanced prompt generation,
+  concept directions, design critiques — all in one clean, browser-based tool.
+</p>
+
+
+<div class="cta-section">
+  <button class="primary-btn" id="downloadBtn">↓ Download Free Tool</button>
+  <p class="secondary-text">Works offline • No account needed</p>
+</div>
+
+<script>
+  var btn = document.getElementById('downloadBtn');
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    btn.textContent = '↓ Downloading…';
+    window.open('tools.zip' , '_blank');
+    setTimeout(function () {
+      window.location.href = 'thankyou.html';
+    }, 2500);
+  });
+</script>
+<footer> 
+  <p>Designed for architects, by an architect. — <a href="https://github.com/mrlight0919/GPxAI" target="_blank">Access code </a></p>
+
+</footer>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+</body>

@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>	
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI × Architecture GP — Deep Research Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111114;
+    --card: #1B1B24;
+    --border: #252530;
+    --accent: #d4a853;
+    --accent2: #7b5ea7;
+    --accent3: #3d9e8c;
+    --text: #e8e6e0;
+    --muted: #7a7870;
+    --highlight: #f0e6c8;
+  }
+
+.hero-author {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 24px 0 48px 0;
+  padding: 8px 0;
+  border-top: 1px solid rgba(212,168,83,0.15);
+  max-width: 580px;
+  animation: fadeUp 1s 0.45s ease both;
+}
+
+.nav-author {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 16px 18px;
+}
+.nav-author:hover {
+  color: var(--accent);
+}
+
+.checklist-author {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+
+.footer-author {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(212,168,83,0.3);
+    padding: 5px 14px;
+    margin-bottom: 32px;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(82px, 9vw, 130px);
+    line-height: 0.87;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: ;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.2vw, 24px);
+    color: var(--muted);
+    margin-top: 24px;
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top:42px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.35s ease both;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 62px;
+    color: var(--accent);
+    display: block;
+    line-height: 0.5;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,11,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 vw;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 16px 18px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 8vw; }
+  section { padding: 100px 0; border-top: 1px solid var(--border); }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1;
+    margin-bottom: 48px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PHASE TIMELINE ── */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .phase-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .phase-card.p1::before { background: var(--accent); }
+  .phase-card.p2::before { background: var(--accent3); }
+  .phase-card.p3::before { background: var(--accent2); }
+  .phase-card.p4::before { background: #e05c5c; }
+  .phase-card.p5::before { background: #5c9be0; }
+  .phase-card.p6::before { background: #e0a85c; }
+
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.07;
+    position: absolute;
+    top: 10px; right: 16px;
+    color: #fff;
+  }
+
+  .phase-icon { font-size: 28px; margin-bottom: 16px; }
+  .phase-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: var(--highlight);
+  }
+  .phase-desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  .phase-tools {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* ── LLM CARDS ── */
+  .llm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .llm-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .llm-card:hover { border-color: rgba(212,168,83,0.4); }
+
+  .llm-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .llm-logo {
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .llm-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--highlight);
+  }
+
+  .llm-tier {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .llm-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  .use-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .use-list li {
+    padding-left: 20px;
+    position: relative;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .use-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+  }
+
+  .rating-bar {
+    margin-top: 20px;
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .rating-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0;                           
+    border-radius: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: growBar 1.2s ease both;
+  }
+
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ── WORKFLOW ── */
+  .workflow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .workflow-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .workflow-step:last-child { border-bottom: none; }
+
+  .step-num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .step-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    background: rgba(212,168,83,0.05);
+  }
+
+  .step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 40px;
+    background: linear-gradient(var(--accent), transparent);
+    margin-top: 8px;
+  }
+
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--highlight);
+    margin-bottom: 12px;
+  }
+
+  .step-body { color: var(--muted); font-size: 14px; max-width: 640px; }
+
+  .step-prompt-box {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #a8c0a0;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+    white-space: pre-wrap;
+  }
+
+  .step-prompt-box .prompt-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* ── TOOLS TABLE ── */
+  .tools-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tools-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .tools-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(37,37,48,0.6);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .tools-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  .badge-free { background: rgba(61,158,140,0.15); color: var(--accent3); border: 1px solid rgba(61,158,140,0.3); }
+  .badge-paid { background: rgba(212,168,83,0.12); color: var(--accent); border: 1px solid rgba(212,168,83,0.3); }
+  .badge-freemium { background: rgba(123,94,167,0.15); color: #a68cd4; border: 1px solid rgba(123,94,167,0.3); }
+
+  /* ── PROMPT LIBRARY ── */
+  .prompt-category {
+    margin-bottom: 56px;
+  }
+
+  .prompt-cat-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--highlight);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prompt-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .prompt-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prompt-header-bar:hover { background: rgba(212,168,83,0.05); }
+
+  .prompt-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .prompt-for {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .prompt-text {
+    padding: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b8d4b0;
+    white-space: pre-wrap;
+    display: none;
+  }
+
+  .prompt-item.open .prompt-text { display: block; }
+  .toggle-icon { color: var(--muted); font-size: 18px; transition: transform 0.2s; }
+  .prompt-item.open .toggle-icon { transform: rotate(45deg); }
+
+  /* ── CHECKLIST ── */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+d
+  .checklist-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  .checklist-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--highlight);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .check-item::before {
+    content: '□';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  /* ── WARNING BOX ── */
+  .warn-box {
+    background: rgba(212,168,83,0.06);
+    border: 1px solid rgba(212,168,83,0.25);
+    padding: 24px 28px;
+    margin: 32px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .warn-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .warn-text { font-size: 13px; color: var(--text); line-height: 1.7; }
+  .warn-text strong { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px 8vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+
+  .footer-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .workflow-step { grid-template-columns: 1fr; }
+    .step-num-col { flex-direction: row; align-items: center; }
+    .step-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Architecture GP · AI Research Guide · 2026</div>
+  <h1>AI×<span>ARCH</span><br>GP MASTERY</h1>
+  <p class="hero-sub">A complete deep-research guide for leveraging top LLMs through every stage of your graduation project — from sketch to final chassis render</p>
+<div class="hero-author">By: <span style="color: var(--accent);">Nour Tarek</span></div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">6</span>
+      <span class="stat-label">GP Phases</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">AI Tools Mapped</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">40+</span>
+      <span class="stat-label">Ready Prompts</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Iterations</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#phases">Phases</a>
+  <a href="#llms">Top LLMs</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#tools">Tool Map</a>
+  <a href="#prompts">Prompt Library</a>
+  <a href="#checklist">Checklist</a>
+  <span class="nav-author">Nour Tarek</span>
+</nav>
+
+<!-- ── SECTION 1: PHASES ── -->
+<section id="phases">
+  <div class="container">
+    <p class="sec-label">01 — Project Roadmap</p>
+    <h2 class="sec-title">6 Phases of Your GP<br>& the AI for Each</h2>
+
+    <div class="phase-grid">
+
+      <div class="phase-card p1">
+        <div class="phase-num">01</div>
+        <div class="phase-icon">🧠</div>
+        <div class="phase-name">Concept Genesis</div>
+        <div class="phase-desc">Define the architectural thesis, program, site analysis, and conceptual parti. The most critical phase — AI helps break mental blocks and generate multiple directions.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">Claude 3.5 Sonnet</span>
+          <span class="tool-chip">ChatGPT-4o</span>
+          <span class="tool-chip">Gemini 1.5 Pro</span>
+          <span class="tool-chip">Perplexity</span>
+        </div>
+      </div>
+
+      <div class="phase-card p2">
+        <div class="phase-num">02</div>
+        <div class="phase-icon">🏗️</div>
+        <div class="phase-name">Chassis / Structural Frame</div>
+        <div class="phase-desc">The spatial skeleton — structural logic, circulation, zoning, massing. Your preliminary chassis lives here. AI helps evolve, critique, and articulate the spatial DNA.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">Claude Sonnet</span>
+          <span class="tool-chip">ChatGPT-4o</span>
+          <span class="tool-chip">Grasshopper+AI</span>
+          <span class="tool-chip">DALL·E 3</span>
+        </div>
+      </div>
+
+      <div class="phase-card p3">
+        <div class="phase-num">03</div>
+        <div class="phase-icon">📐</div>
+        <div class="phase-name">Schematic Design</div>
+        <div class="phase-desc">Plans, sections, elevations emerge. Spatial relationships get tested. AI helps with precedent study, proportion systems, and design feedback loops.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">ChatGPT-4o</span>
+          <span class="tool-chip">Claude</span>
+          <span class="tool-chip">Midjourney v6</span>
+          <span class="tool-chip">Adobe Firefly</span>
+        </div>
+      </div>
+
+      <div class="phase-card p4">
+        <div class="phase-num">04</div>
+        <div class="phase-icon">🔍</div>
+        <div class="phase-name">Design Development</div>
+        <div class="phase-desc">Detailing, materiality, façade development, structural system resolution. AI assists with material research, façade logic, and technical documentation drafts.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">Claude</span>
+          <span class="tool-chip">Stable Diffusion</span>
+          <span class="tool-chip">ControlNet</span>
+          <span class="tool-chip">GPT-4o Vision</span>
+        </div>
+      </div>
+
+      <div class="phase-card p5">
+        <div class="phase-num">05</div>
+        <div class="phase-icon">📄</div>
+        <div class="phase-name">Documentation & Narrative</div>
+        <div class="phase-desc">Design reports, jury presentations, architectural narratives, technical specs. AI is a co-author and editor for all written and visual communication.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">Claude 3.5 Sonnet</span>
+          <span class="tool-chip">ChatGPT-4o</span>
+          <span class="tool-chip">Gamma.app</span>
+          <span class="tool-chip">Tome</span>
+        </div>
+      </div>
+
+      <div class="phase-card p6">
+        <div class="phase-num">06</div>
+        <div class="phase-icon">🎨</div>
+        <div class="phase-name">Final Rendering</div>
+        <div class="phase-desc">Atmospheric renders, presentation visuals, cinematic perspectives. AI-assisted rendering dramatically cuts time while lifting visual quality to portfolio level.</div>
+        <div class="phase-tools">
+          <span class="tool-chip">Midjourney v6</span>
+          <span class="tool-chip">DALL·E 3</span>
+          <span class="tool-chip">Stable Diffusion XL</span>
+          <span class="tool-chip">Lumion AI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: TOP LLMs ── -->
+<section id="llms">
+  <div class="container">
+    <p class="sec-label">02 — Tool Intelligence</p>
+    <h2 class="sec-title">Top LLMs Ranked<br>for Architecture</h2>
+
+    <div class="warn-box">
+      <span class="warn-icon">⚡</span>
+      <p class="warn-text"><strong>Key Insight:</strong> No single AI wins every task. The secret is knowing <em>which AI to call</em> at each stage. Use this section as your casting director — pick the right AI for each job, not the same one for everything.</p>
+    </div>
+
+    <div class="llm-grid">
+
+      <!-- Claude -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">🤖</div>
+          <div>
+            <div class="llm-name">Claude 3.5 Sonnet</div>
+            <div class="llm-tier">★ Best for Deep Thinking & Writing</div>
+          </div>
+        </div>
+        <div class="llm-body">Claude is the architecture GP's best co-designer for conceptual reasoning. Exceptionally good at sustained, nuanced critique of your design logic — treats your work with the depth of a studio tutor.</div>
+        <ul class="use-list">
+          <li>Thesis development & conceptual argumentation</li>
+          <li>Critical feedback on spatial logic</li>
+          <li>Long-form design reports & narratives</li>
+          <li>Socratic design critique ("why does this decision work?")</li>
+          <li>Structural / program analysis</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Reasoning</span><div class="bar-track"><div class="bar-fill" style="width:97%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Writing</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Visuals</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Code</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ChatGPT-4o -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">💬</div>
+          <div>
+            <div class="llm-name">ChatGPT-4o</div>
+            <div class="llm-tier">★ Best Versatile All-Rounder</div>
+          </div>
+        </div>
+        <div class="llm-body">The Swiss Army knife of LLMs for architecture. Handles image uploads so you can literally show it your drawings and get feedback. Plug into DALL·E 3 for image generation inline.</div>
+        <ul class="use-list">
+          <li>Upload floor plans → get spatial critique</li>
+          <li>Upload sketches → generate refined alternatives</li>
+          <li>Integrated image generation via DALL·E 3</li>
+          <li>Code for parametric scripts (Python/Grasshopper)</li>
+          <li>Quick precedent research synthesis</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Reasoning</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Writing</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Visuals</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Versatility</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Gemini -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">✨</div>
+          <div>
+            <div class="llm-name">Gemini 1.5 Pro</div>
+            <div class="llm-tier">★ Best for Research & Long Context</div>
+          </div>
+        </div>
+        <div class="llm-body">Gemini's massive context window lets you feed it an entire document, PDF, or multiple references at once and synthesize them. Ideal for precedent research and literature review phases.</div>
+        <ul class="use-list">
+          <li>Upload full PDF books / journals for analysis</li>
+          <li>Multi-document synthesis for literature review</li>
+          <li>Site analysis report generation from large datasets</li>
+          <li>Code review for Grasshopper / Dynamo scripts</li>
+          <li>Cross-referencing multiple precedents simultaneously</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Context</span><div class="bar-track"><div class="bar-fill" style="width:99%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Research</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Writing</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Reasoning</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Midjourney -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">🎨</div>
+          <div>
+            <div class="llm-name">Midjourney v6.1</div>
+            <div class="llm-tier">★ Best for Architectural Rendering</div>
+          </div>
+        </div>
+        <div class="llm-body">The undisputed king of photorealistic architectural visualization. MJ produces atmospheric renders, contextual perspectives, and mood images that elevate any GP presentation to professional studio quality.</div>
+        <ul class="use-list">
+          <li>Final exterior/interior renders (photorealistic)</li>
+          <li>Atmospheric mood boards and concept imagery</li>
+          <li>Facade texture and material studies</li>
+          <li>People-in-space lifestyle renders</li>
+          <li>Section perspective atmospheric cuts</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Realism</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Architecture</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Control</span><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Speed</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Stable Diffusion + ControlNet -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">🔧</div>
+          <div>
+            <div class="llm-name">Stable Diffusion + ControlNet</div>
+            <div class="llm-tier">★ Best for Design-to-Render Control</div>
+          </div>
+        </div>
+        <div class="llm-body">The most powerful for actual architectural workflows. ControlNet lets you feed your own sketches, floor plans, or CAD drawings and generate rendered versions that STAY TRUE to your design geometry.</div>
+        <ul class="use-list">
+          <li>Sketch → photorealistic render (your geometry preserved)</li>
+          <li>Floor plan / elevation rendering from CAD</li>
+          <li>Iterative façade material explorations</li>
+          <li>Style transfer onto your actual chassis design</li>
+          <li>Free & open-source — no subscription needed</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Control</span><div class="bar-track"><div class="bar-fill" style="width:99%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Flexibility</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Ease of Use</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Quality</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Perplexity -->
+      <div class="llm-card">
+        <div class="llm-header">
+          <div class="llm-logo">🔎</div>
+          <div>
+            <div class="llm-name">Perplexity Pro</div>
+            <div class="llm-tier">★ Best for Live Research with Citations</div>
+          </div>
+        </div>
+        <div class="llm-body">Real-time web search + AI synthesis with source citations. Essential for literature reviews, precedent research, and finding recent papers — everything cited and verifiable.</div>
+        <ul class="use-list">
+          <li>Precedent case studies with real sources</li>
+          <li>Building code and regulation research</li>
+          <li>Material supplier and spec sheet research</li>
+          <li>Recent sustainable design strategies</li>
+          <li>Context: cultural, climatic, urban data</li>
+        </ul>
+        <div class="rating-bar">
+          <div class="rating-row"><span class="rating-label">Research</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Citations</span><div class="bar-track"><div class="bar-fill" style="width:99%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Depth</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="rating-row"><span class="rating-label">Speed</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: WORKFLOW ── -->
+<section id="workflow">
+  <div class="container">
+    <p class="sec-label">03 — Master Workflow</p>
+    <h2 class="sec-title">The AI-Augmented<br>Design Loop</h2>
+
+    <div class="workflow-steps">
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Lock Your AI as a Persistent Studio Critic</div>
+          <div class="step-body">Start every session by giving your chosen LLM a complete system context about your project. This makes it a consistent, knowledgeable critic rather than a generic responder. Use the same context block every session (keep it saved in a text file).</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 Session Opening System Context (Copy & Paste Every Session)</span>You are my architecture GP studio critic and co-designer.
+
+PROJECT: [Your project name + typology, e.g. "Cultural Center for Youth in Cairo's historic district"]
+PROGRAM: [Brief program summary — areas, functions]
+CONCEPT PARTI: [Your 1-sentence conceptual idea]
+SITE: [Location, climate, context]
+DESIGN STAGE: [e.g. "Schematic design — working on section relationships"]
+CHASSIS STATUS: I have a preliminary chassis / structural frame defined.
+
+Your role: Act as a senior architecture tutor. Challenge my decisions with "why?" questions, suggest alternatives, identify spatial contradictions, and help me articulate design logic. When I share sketches or plans, give me structured feedback: (1) What works, (2) What is unclear, (3) 3 specific improvement suggestions.
+
+Always keep responses grounded in the project context above.</div>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Chassis Critique — Feed Your Preliminary Design In</div>
+          <div class="step-body">Upload images of your preliminary chassis to ChatGPT-4o Vision or Claude (via image upload). Ask for structured critique. This is your first AI design review. Document all feedback — it becomes your revision roadmap.</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 Chassis Critique Prompt (ChatGPT-4o / Claude)</span>I'm attaching my preliminary architectural chassis — the structural/spatial skeleton of my GP design.
+
+Please analyze it across these dimensions:
+
+1. SPATIAL LOGIC — Does the spatial hierarchy read clearly? Are primary, secondary, tertiary spaces distinguishable?
+2. CIRCULATION — How well does movement flow? Are there dead ends, ambiguities, or forced paths?
+3. STRUCTURAL LEGIBILITY — Does the structural system support or contradict the spatial concept?
+4. PARTI ALIGNMENT — Based on my concept [INSERT CONCEPT], how well does this chassis embody that idea?
+5. PROGRAM FIT — Are the proportional relationships between zones logical?
+6. 3 DESIGN OPPORTUNITIES — What are the strongest moves I could make to evolve this chassis?
+
+Format your response as: 
+⚡ Strengths (what is working)
+⚠️ Tensions (what is unclear or conflicted)
+🔮 Next Moves (3 actionable design suggestions)</div>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Generate Design Alternatives with Midjourney</div>
+          <div class="step-body">Use MJ's reference image feature to generate visual alternatives of your chassis in different styles, materials, and scales. This is for inspiration and testing design directions — not for copying, but for expanding your visual vocabulary.</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 Midjourney Chassis Render Prompts</span>-- CONCEPT EXPLORATION:
+architectural concept model, [your design concept keywords], brutalist concrete + glass, dramatic light shafts, overhead plan view, competition rendering style, ultra detailed --ar 16:9 --stylize 750 --v 6.1
+
+-- EXTERIOR RENDER:
+photorealistic architectural exterior, [your building typology], [your site context: e.g. historic urban fabric], golden hour lighting, people in foreground, award-winning architecture photography, shallow depth of field --ar 16:9 --stylize 600
+
+-- INTERIOR ATMOSPHERE:
+architectural interior perspective, [your key interior space], [material palette: e.g. exposed concrete, warm timber, diffused skylights], human scale reference, Hufton+Crow photography style --ar 4:3 --stylize 700
+
+-- SECTION PERSPECTIVE:
+architectural section perspective drawing, [building typology], showing interior volume hierarchy, hand-drawn + rendered hybrid, colored pencil + digital, warm tones --ar 16:9</div>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">ControlNet: Render YOUR Actual Drawings</div>
+          <div class="step-body">This is the most powerful workflow for a GP. Use ControlNet's Canny Edge or LineArt preprocessor to feed your actual CAD drawings, sketch, or even photos of physical models — and generate renders that preserve your actual design geometry.</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 ControlNet Workflow Steps</span>TOOL: Automatic1111 (free) or ComfyUI
+
+STEP 1 — Export your CAD/Rhino/SketchUp drawing as a clean line image (PNG, white bg, black lines)
+
+STEP 2 — Load into ControlNet with preprocessor: "Canny" or "LineArt_Realistic"
+
+STEP 3 — Use this positive prompt:
+"architectural rendering, [your building type], [materials], professional visualization, realistic lighting, people for scale, award-winning architecture, photorealistic, 8k"
+
+STEP 4 — Negative prompt:
+"cartoon, anime, blurry, distorted, low quality, amateur, ugly, deformed"
+
+STEP 5 — ControlNet weight: 0.8–1.0 (higher = more faithful to your drawing)
+Denoising: 0.5–0.7 for render over drawing
+
+BEST MODELS for architecture: 
+- Realistic Vision v5.1
+- DreamShaper XL  
+- Architecture Real Mix</div>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Iterative Feedback Loop — The Design Dialogue</div>
+          <div class="step-body">Use Claude or ChatGPT as your ongoing design dialogue partner. After each major design move, run a feedback session. The key is to DOCUMENT every session — AI conversations are ephemeral, but your design evolution log is permanent.</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 Iteration Feedback Prompt</span>I've made the following changes to my design since our last session:
+[LIST WHAT YOU CHANGED]
+
+Here is my updated [drawing/plan/section] [attach image if using ChatGPT or Claude].
+
+Questions I want you to help me think through:
+1. [Your specific design question 1]
+2. [Your specific design question 2]
+
+Also, I received this feedback from my supervisor: "[PASTE SUPERVISOR FEEDBACK]"
+— How would you respond to this feedback? Do you agree? What's the strongest design argument I can make for my decision?
+
+Finally, what should I resolve NEXT before our next design development meeting?</div>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num-col">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div>
+          <div class="step-title">Documentation, Narrative & Jury Prep</div>
+          <div class="step-body">Claude excels at helping you articulate your design story. Use it to write your design report, develop your oral presentation narrative, prepare for jury questions, and create a logical structure for your boards.</div>
+          <div class="step-prompt-box"><span class="prompt-label">📋 Jury Preparation Prompt</span>My GP jury presentation is coming up. Help me prepare.
+
+PROJECT BRIEF: [2–3 sentences describing the project]
+MY DESIGN ARGUMENT: [What is the core argument of your design?]
+POTENTIAL WEAK POINTS: [Where do you feel the design is vulnerable?]
+
+Please help me with:
+
+1. OPENING STATEMENT — Write a 3-sentence architectural statement that opens my presentation with authority and clarity. Start with the concept, then the response, then the ambition.
+
+2. ANTICIPATED JURY QUESTIONS — List the 8 most likely critical questions a jury panel would ask about this project.
+
+3. REHEARSED ANSWERS — For each question, give me a structured answer framework (Position → Evidence → Design move).
+
+4. BOARD LAYOUT LOGIC — Suggest the optimal sequencing of sheets for a [X]-board presentation. What goes on each board and why?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 4: TOOLS ── -->
+<section id="tools">
+  <div class="container">
+    <p class="sec-label">04 — Tool Intelligence</p>
+    <h2 class="sec-title">The Complete Tool Map</h2>
+
+    <table class="tools-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Primary Use in Your GP</th>
+          <th>GP Phase</th>
+          <th>Cost</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Claude 3.5 Sonnet</strong></td>
+          <td>Design critique, thesis writing, spatial logic analysis, jury prep</td>
+          <td>All phases</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>ChatGPT-4o</strong></td>
+          <td>Image upload critique, quick ideation, DALL·E integration, code</td>
+          <td>All phases</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Gemini 1.5 Pro</strong></td>
+          <td>Literature review, upload PDFs/papers, large-context analysis</td>
+          <td>01, 05</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Perplexity Pro</strong></td>
+          <td>Research with citations, building regulations, precedents</td>
+          <td>01, 04</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Midjourney v6.1</strong></td>
+          <td>Concept renders, atmospherics, final presentation imagery</td>
+          <td>01, 03, 06</td>
+          <td><span class="badge badge-paid">$10/mo</span></td>
+          <td>⭐⭐ Medium</td>
+        </tr>
+        <tr>
+          <td><strong>DALL·E 3</strong> (in ChatGPT)</td>
+          <td>Quick concept sketches, diagram generation, collage making</td>
+          <td>01, 02, 03</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Stable Diffusion + ControlNet</strong></td>
+          <td>Your drawings → photorealistic renders (geometry-preserving)</td>
+          <td>03, 04, 06</td>
+          <td><span class="badge badge-free">Free</span></td>
+          <td>⭐⭐⭐ Hard</td>
+        </tr>
+        <tr>
+          <td><strong>Adobe Firefly</strong></td>
+          <td>Material studies, texture generation, mood board imagery</td>
+          <td>04, 06</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Grasshopper + Rhino</strong></td>
+          <td>Parametric chassis evolution, structural optimization scripts</td>
+          <td>02, 03, 04</td>
+          <td><span class="badge badge-paid">Paid</span></td>
+          <td>⭐⭐⭐ Hard</td>
+        </tr>
+        <tr>
+          <td><strong>Gamma.app</strong></td>
+          <td>Auto-generate beautiful presentation slides from your text</td>
+          <td>05, 06</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Ideogram / Leonardo AI</strong></td>
+          <td>Diagrams, architectural icons, infographic generation</td>
+          <td>05, 06</td>
+          <td><span class="badge badge-freemium">Freemium</span></td>
+          <td>⭐ Easy</td>
+        </tr>
+        <tr>
+          <td><strong>Lumion AI</strong></td>
+          <td>3D model import → real-time architectural renders</td>
+          <td>06</td>
+          <td><span class="badge badge-paid">Paid</span></td>
+          <td>⭐⭐ Medium</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
+
+<!-- ── SECTION 5: PROMPT LIBRARY ── -->
+<section id="prompts">
+  <div class="container">
+    <p class="sec-label">05 — The Arsenal</p>
+    <h2 class="sec-title">Complete Prompt Library<br><em style="font-family:'DM Serif Display',serif;color:var(--muted);font-size:0.6em">Click to expand each prompt</em></h2>
+
+    <!-- Category 1 -->
+    <div class="prompt-category">
+      <div class="prompt-cat-title">🧠 Concept + Research Prompts</div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Concept Direction Generator</div>
+            <div class="prompt-for">Use with: Claude / ChatGPT</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">I am developing my architecture graduation project.
+
+SITE: [Location — city, district, urban/suburban/rural]
+TYPOLOGY: [e.g. cultural center, community hub, mixed-use, museum]
+DESIGN CHALLENGE: [What problem does this project solve?]
+SITE CONSTRAINTS: [Key site features, context, climate]
+
+Generate 5 distinct architectural CONCEPT DIRECTIONS for this project. For each direction:
+1. Give it a short poetic name (2-3 words)
+2. Describe the spatial parti in one sentence
+3. Describe the formal/structural logic in one sentence
+4. Name 2 architectural precedents that share this DNA
+5. Identify the key tension or challenge this concept creates
+
+Make each direction meaningfully different — different formal logics, not just aesthetic variations.</div>
+      </div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Precedent Deep-Dive Analysis</div>
+            <div class="prompt-for">Use with: Claude / ChatGPT / Perplexity</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">Analyze the following architectural precedent in depth for my GP research:
+
+BUILDING: [Name, Architect, Year, Location]
+MY PROJECT TYPE: [Your typology]
+MY CONCEPT: [Your concept direction]
+
+Please analyze this building across:
+1. SPATIAL STRATEGY — How is space organized? What is the hierarchy?
+2. STRUCTURAL SYSTEM — How does structure generate/support space?
+3. CIRCULATION — How do users move through and discover the building?
+4. LIGHT STRATEGY — How is natural light used as a spatial tool?
+5. MATERIAL LOGIC — What material decisions reinforce the concept?
+6. LESSONS FOR MY PROJECT — What are the 3 most transferable lessons from this precedent to my project?
+
+Also: What is the ONE thing this building gets wrong, or what would you critique about it?</div>
+      </div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Site Analysis Synthesis</div>
+            <div class="prompt-for">Use with: Gemini / Claude / Perplexity</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">Conduct a comprehensive site analysis synthesis for my architecture GP:
+
+SITE LOCATION: [Address / coordinates / description]
+CLIMATE ZONE: [Hot-arid / Mediterranean / Tropical / etc.]
+URBAN CONTEXT: [Dense urban / suburban / peri-urban / etc.]
+CULTURAL CONTEXT: [Brief cultural/social context of the area]
+
+Please synthesize analysis across:
+1. CLIMATIC FORCES — Sun path, prevailing winds, rainfall, temperature range. Design implications for each.
+2. URBAN MORPHOLOGY — Grain, scale, street pattern, landmarks. How should the building respond?
+3. MOVEMENT PATTERNS — Primary/secondary access, pedestrian flows, views
+4. SOCIAL PROGRAM GAPS — What does this community need that currently isn't served?
+5. TOPOGRAPHIC / NATURAL FEATURES — Any slopes, vegetation, water
+6. REGULATORY CONTEXT — Common setback, height, FAR considerations in this region
+7. DESIGN RESPONSES — For each analysis category, suggest one direct design response.
+
+Format as a design brief I can use to present to my supervisor.</div>
+      </div>
+
+    </div>
+
+    <!-- Category 2 -->
+    <div class="prompt-category">
+      <div class="prompt-cat-title">🏗️ Chassis & Structural Prompts</div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Chassis Evolution Generator</div>
+            <div class="prompt-for">Use with: Claude / ChatGPT-4o</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">I have a preliminary architectural chassis and I need to evolve it. Here is a description:
+
+[DESCRIBE your chassis in detail: the main spatial moves, structural bays, levels, primary spaces, the arrangement of volumes]
+
+OR [Attach an image of your chassis drawing]
+
+MY CONCEPT PARTI: [Your core concept in one sentence]
+
+Based on this, I need you to:
+
+1. IDENTIFY — The strongest spatial/structural move currently in the chassis. Why does it work?
+2. IDENTIFY — The weakest or most unresolved element. Why is it problematic?
+3. PROPOSE — 3 specific chassis evolution moves. For each:
+   → What exactly changes in the spatial/structural organization
+   → Why this move strengthens the concept
+   → What new spatial experience this creates
+   → What risk or challenge this move introduces
+4. DIAGRAM INSTRUCTION — Describe how I would sketch/diagram each proposed move (so I can draw it myself)</div>
+      </div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Structural System Selection</div>
+            <div class="prompt-for">Use with: Claude / ChatGPT</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">Help me select and articulate my structural system for my architecture GP.
+
+BUILDING TYPE: [Your typology]
+CONCEPT: [Your concept]
+SCALE: [Footprint, floors, span requirements]
+PROGRAM: [Key spaces requiring large spans or special structural considerations]
+REGION: [Country/climate for material availability]
+
+Please:
+1. Recommend 3 structural systems appropriate for this project, from most to least complex
+2. For each system: describe the structural logic, span capabilities, material requirements, and cost implications
+3. Explain how each system SHAPES SPACE differently — this is crucial for architecture
+4. Identify which system best supports my concept [above] and explain WHY
+5. Describe how the chosen structural system should be expressed in my plans, sections, and facades
+6. Give me the key structural information I need to include in my GP documentation</div>
+      </div>
+
+    </div>
+
+    <!-- Category 3 -->
+    <div class="prompt-category">
+      <div class="prompt-cat-title">🎨 Rendering & Visualization Prompts</div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Midjourney Master Render Prompts</div>
+            <div class="prompt-for">Use with: Midjourney v6</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">-- DAYTIME EXTERIOR (photorealistic):
+[building typology], [architectural style], [material: e.g. exposed concrete + weathered steel + glass], [site context: e.g. dense Cairo urban street], mid-morning sun, people walking in foreground, award-winning architecture photography, Hufton+Crow style, 50mm lens, ultra detailed, cinematic --ar 16:9 --stylize 650 --v 6.1
+
+-- GOLDEN HOUR DRAMATIC:
+[building typology], [materials], warm golden light raking across facade, long shadows, atmosphere, architectural photography, shot from [distance: street level / aerial / mid-rise], [country/region] context --ar 16:9 --stylize 750 --v 6.1
+
+-- INTERIOR ATMOSPHERE:
+[main interior space e.g. "double-height atrium"], [material palette], diffused natural light from clerestory windows, human scale, architectural photography editorial, [mood: contemplative / vibrant / intimate], 8k --ar 4:3 --stylize 700
+
+-- CONCEPT DIAGRAM / AXONOMETRIC:
+architectural concept axonometric diagram, [building type], showing spatial hierarchy, primary circulation in [color], structural grid in [color], clean white background, precise technical illustration, architectural drawing --ar 1:1
+
+-- NIGHT RENDER:
+[building typology], night time architectural photography, warm interior light glowing through glazing, dramatic contrast between lit interior and dark exterior, [material + context], cinematic --ar 16:9 --stylize 800</div>
+      </div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Material & Facade Study Prompt</div>
+            <div class="prompt-for">Use with: Midjourney / Stable Diffusion / Claude</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">-- FOR AI (Claude/ChatGPT) — Material Recommendation:
+My architectural project is a [typology] in [location/climate]. 
+My concept is [your concept].
+My structural system is [your system].
+
+Recommend a material palette (3–4 materials) that:
+1. Responds to the climate (durability, thermal performance, maintenance)
+2. Reinforces the architectural concept
+3. Is available/constructable in [your region]
+4. Creates the atmospheric quality I want: [describe the mood/feeling you want]
+
+For each material: specify finish, application (where on building), reason for selection, and one architectural precedent that uses it well.
+
+-- FOR MIDJOURNEY — Facade Material Studies:
+close-up architectural facade texture detail, [material: e.g. "perforated weathered corten steel panels"], dramatic raking light, high detail, material study, 8k --ar 1:1 --stylize 500
+
+[Run 4 variations with 4 different materials to compare options]</div>
+      </div>
+
+    </div>
+
+    <!-- Category 4 -->
+    <div class="prompt-category">
+      <div class="prompt-cat-title">📄 Documentation & Jury Prompts</div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Design Report Writer</div>
+            <div class="prompt-for">Use with: Claude (best) / ChatGPT</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">Write a professional architectural design report section for my GP. 
+
+SECTION NEEDED: [e.g. "Design Concept & Parti" / "Site Analysis" / "Structural System" / "Spatial Organization"]
+
+PROJECT DETAILS:
+- Project name: [name]
+- Building type: [typology]  
+- Location: [site]
+- Concept: [your concept]
+- Key design decisions: [list 3-5 main design moves]
+
+TONE: Academic + professional. Clear architectural language without jargon overload.
+LENGTH: Approximately [300/500/800] words.
+STRUCTURE: Use subheadings. Start with a strong opening statement.
+
+After writing, review your own text and flag:
+- Any claim that needs a citation
+- Any design decision that needs further justification
+- One question a reader might have that I should address</div>
+      </div>
+
+      <div class="prompt-item" onclick="this.classList.toggle('open')">
+        <div class="prompt-header-bar">
+          <div>
+            <div class="prompt-title">Presentation Board Layout Logic</div>
+            <div class="prompt-for">Use with: Claude / ChatGPT</div>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="prompt-text">Design the layout logic for my GP presentation boards.
+
+NUMBER OF BOARDS: [e.g. 6 boards, A1 size, landscape]
+DRAWINGS I HAVE: [list all your drawings: site plan, floor plans (which levels), sections (how many), elevations, details, diagrams, renders]
+JURY CONTEXT: [Academic jury / public exhibition / competition submission]
+
+Please:
+1. Map each board with a title and its content sequence
+2. For each board: suggest visual hierarchy (what's biggest/most dominant)
+3. Recommend the optimal reading flow across all 6 boards — how should a viewer move through the story?
+4. Identify any critical drawing I'm MISSING that would strengthen the presentation
+5. Suggest one bold design move for the boards themselves (color system, typography concept, etc.)
+
+The boards should tell a story: Context → Concept → Spatial Logic → Technical Resolution → Experience → Vision</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 6: CHECKLIST ── -->
+<section id="checklist">
+  <div class="container">
+    <p class="sec-label">06 — Quality Control</p>
+    <h2 class="sec-title">GP Milestone Checklist</h2>
+
+    <div class="checklist-grid">
+
+      <div class="checklist-block">
+        <div class="checklist-title">✅ Concept Phase Complete</div>
+        <div class="check-item">Concept parti defined in one sentence</div>
+        <div class="check-item">3+ precedents analyzed in depth</div>
+        <div class="check-item">Site analysis synthesized into design responses</div>
+        <div class="check-item">Program areas defined and justified</div>
+        <div class="check-item">AI critique session completed on concept</div>
+        <div class="check-item">Supervisor feedback incorporated</div>
+        <div class="checklist-author">Nour Tarek — Cairo, 2026</div>
+      </div>
+
+      <div class="checklist-block">
+        <div class="checklist-title">✅ Chassis / Schematic Complete</div>
+        <div class="check-item">Preliminary chassis uploaded & AI-critiqued</div>
+        <div class="check-item">Spatial hierarchy clearly legible in plan</div>
+        <div class="check-item">Section relationships resolved</div>
+        <div class="check-item">Circulation system logical and diagrammed</div>
+        <div class="check-item">Structural system selected and documented</div>
+        <div class="check-item">3+ MJ concept renders generated for direction testing</div>
+        <div class="checklist-author">Nour Tarek — Cairo, 2026</div>
+             
+      </div>
+
+      <div class="checklist-block">
+        <div class="checklist-title">✅ Design Development Complete</div>
+        <div class="check-item">All plans drawn at 1:200 minimum</div>
+        <div class="check-item">2+ sections showing spatial volume</div>
+        <div class="check-item">Material palette selected and documented</div>
+        <div class="check-item">Façade design resolved</div>
+        <div class="check-item">ControlNet renders tested from CAD drawings</div>
+        <div class="check-item">At least one detail developed (1:50 or 1:20)</div>
+        <div class="checklist-author">Nour Tarek — Cairo, 2026</div>
+              
+      </div>
+
+      <div class="checklist-block">
+        <div class="checklist-title">✅ Documentation Complete</div>
+        <div class="check-item">Design report written (AI-assisted + self-edited)</div>
+        <div class="check-item">All drawings titled, scaled, and north-arrowed</div>
+        <div class="check-item">Board layout mapped and sequenced</div>
+        <div class="check-item">Final renders completed (exterior + interior)</div>
+        <div class="check-item">Jury questions prepared (AI-generated + rehearsed)</div>
+        <div class="check-item">3-minute and 10-minute oral presentation rehearsed</div>
+        <div class="checklist-author">Nour Tarek — Cairo, 2026</div>
+      </div>
+
+    </div>
+
+    <div class="warn-box" style="margin-top:48px">
+      <span class="warn-icon">🧭</span>
+      <div class="warn-text">
+        <strong>Golden Rule of AI in Architecture GP:</strong> AI is your most tireless critic, researcher, and visual assistant — but every decision must pass through <em>your</em> design intelligence. Feed AI your designs constantly. Challenge it. Let it challenge you back. Then make the final judgment yourself. The jury will interrogate your thinking, not the AI's — so understand every choice you make.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">AI × ARCH GP</div>
+  <div class="footer-author">By Nour Tarek — Cairo, 2026</div>
+  <div class="footer-note">
+    Research Guide — Architecture GP AI Workflow<br>
+    Claude · ChatGPT · Midjourney · Stable Diffusion · Perplexity<br>
+    From chassis to final render — every phase covered
+  </div>
+</footer>
+
+<script>
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    bar.style.animationPlayState = 'paused';
+    observer.observe(bar);
+  });
+</script>
+
+</body>
+</html>
+-
+
+## 📞 Support & Questions
+
+For issues or questions:
+1. Check the Troubleshooting section above
+2. Open a GitHub Issue with details
+3. Include browser/device info
+
+---
+
+**Built with care. Zero friction. Pure vanilla HTML, CSS, and JS.**
+
+Last updated: 2025
